@@ -101,7 +101,7 @@ WIMT.PEOPLE = [
     portrait: null },
 
   /* ───────── Hall II: The Electric Pioneers ───────── */
-  { id: "rockmore", hall: "pioneers", exhibit: "theremin", podcastEp: 22,
+  { id: "rockmore", hall: "pioneers", exhibit: "theremin", podcastEp: 22, appleEn: "https://podcasts.apple.com/us/podcast/playing-without-touching-clara-rockmore-queen-of/id6810035668?i=1000791383086", appleZh: "https://podcasts.apple.com/us/podcast/%E4%B8%8D%E7%94%A8%E7%A2%B0%E5%B0%B1%E8%83%BD%E6%BC%94%E5%A5%8F-%E7%89%B9%E9%9B%B7%E9%96%80%E7%90%B4%E5%A5%B3%E7%8E%8B%E5%85%8B%E6%8B%89%E6%8B%89-%E7%BE%85%E5%85%8B%E6%91%A9%E7%88%BEclara-rockmore/id6810018279?i=1000791382796",
     name: "Clara Rockmore", zh: "克拉拉·羅克摩爾", years: "1911–1998",
     roleEn: "Theremin virtuoso", roleZh: "特雷門琴演奏家",
     wikiEn: "Clara_Rockmore", wikiZh: "克莱拉·洛克摩尔", video: "llMWP6zcBl0",
@@ -113,7 +113,7 @@ WIMT.PEOPLE = [
     exhibitZh: "特雷門琴：按住它，左右移動就能「隔空」演奏。",
     portrait: "rockmore" },
 
-  { id: "barron", hall: "pioneers", exhibit: "circuit", podcastEp: 24,
+  { id: "barron", hall: "pioneers", exhibit: "circuit", podcastEp: 24, appleEn: "https://podcasts.apple.com/us/podcast/the-first-all-electronic-film-score-bebe-and-louis/id6810035668?i=1000791383105", appleZh: "https://podcasts.apple.com/us/podcast/%E7%AC%AC%E4%B8%80%E9%83%A8%E5%85%A8%E9%9B%BB%E5%AD%90%E9%85%8D%E6%A8%82%E9%9B%BB%E5%BD%B1-%E7%A6%81%E5%BF%8C%E6%98%9F%E7%90%83-%E8%83%8C%E5%BE%8C%E7%9A%84%E5%B7%B4%E5%80%AB%E5%A4%AB%E5%A9%A6bebe-louis-barron/id6810018279?i=1000791382730",
     name: "Bebe Barron", zh: "貝比·巴倫", years: "1925–2008",
     roleEn: "Composer & electronic music pioneer", roleZh: "作曲家、電子音樂先驅",
     wikiEn: "Bebe_Barron", wikiZh: "", video: "Qb26jk5i4Zs",
@@ -126,7 +126,7 @@ WIMT.PEOPLE = [
     exhibitZh: "活的電路：一個混沌振盪器，每次發出的聲音都不一樣。",
     portrait: null },
 
-  { id: "oram", hall: "pioneers", exhibit: "oramics", podcastEp: 8,
+  { id: "oram", hall: "pioneers", exhibit: "oramics", podcastEp: 8, appleEn: "https://podcasts.apple.com/us/podcast/she-drew-sound-onto-film-oramics-inventor-daphne-oram/id6810035668?i=1000788955848", appleZh: "https://podcasts.apple.com/us/podcast/%E7%94%A8%E7%95%AB%E7%9A%84%E7%95%AB%E5%87%BA%E4%B8%80%E9%A6%96%E6%AD%8C-oramics%E7%99%BC%E6%98%8E%E4%BA%BA%E6%88%B4%E8%8A%AC-%E5%A5%A7%E8%98%AD%E5%A7%86/id6810018279?i=1000788956198",
     name: "Daphne Oram", zh: "戴芬·奧蘭姆", years: "1925–2003",
     roleEn: "Composer & inventor", roleZh: "作曲家、發明家",
     wikiEn: "Daphne_Oram", wikiZh: "", video: "lDhnLAkBEok",
@@ -139,7 +139,7 @@ WIMT.PEOPLE = [
     exhibitZh: "Oramics 機器：膠捲上手繪的曲線變成音高與音量。",
     portrait: "oram", portraitNoteEn: "Silhouette by a Wikimedia Commons contributor", portraitNoteZh: "剪影由維基共享資源的貢獻者繪製" },
 
-  { id: "derbyshire", hall: "pioneers", exhibit: "tape", podcastEp: 7,
+  { id: "derbyshire", hall: "pioneers", exhibit: "tape", podcastEp: 7, appleEn: "https://podcasts.apple.com/us/podcast/before-synthesizers-she-cut-a-tv-theme-with/id6810035668?i=1000788761966", appleZh: "https://podcasts.apple.com/us/podcast/%E5%90%88%E6%88%90%E5%99%A8%E7%99%BC%E6%98%8E%E5%89%8D-%E5%A5%B9%E7%94%A8%E5%89%AA%E5%88%80%E5%92%8C%E8%86%A0%E5%B8%B6%E5%81%9A%E9%9B%BB%E8%A6%96%E4%B8%BB%E9%A1%8C%E6%9B%B2-%E7%84%A1%E5%90%8D%E8%8B%B1%E9%9B%8Cdelia-derbyshire/id6810018279?i=1000788762210",
     name: "Delia Derbyshire", zh: "黛莉亞·德比夏", years: "1937–2001",
     roleEn: "Composer & electronic musician", roleZh: "作曲家、電子音樂家",
     wikiEn: "Delia_Derbyshire", wikiZh: "", video: "_EBBre6AFj0",
@@ -152,7 +152,7 @@ WIMT.PEOPLE = [
     exhibitZh: "磁帶機：一個撥弦音，用不同的帶速播放，就變成一整段低音線。",
     portrait: null },
 
-  { id: "oliveros", hall: "pioneers", exhibit: "cistern", podcastEp: 6,
+  { id: "oliveros", hall: "pioneers", exhibit: "cistern", podcastEp: 6, appleEn: "https://podcasts.apple.com/us/podcast/the-woman-who-turned-careful-listening-into/id6810035668?i=1000788589414", appleZh: "https://podcasts.apple.com/us/podcast/%E5%8F%AA%E6%98%AF%E5%BE%88%E8%AA%8D%E7%9C%9F%E8%81%BD-%E5%A5%B9%E7%99%BC%E6%98%8E%E4%BA%86%E4%B8%80%E6%95%B4%E5%A5%97%E5%93%B2%E5%AD%B8-%E6%B7%B1%E5%BA%A6%E8%81%86%E8%81%BD%E7%99%BC%E6%98%8E%E8%80%85-pauline-oliveros/id6810018279?i=1000788589354",
     name: "Pauline Oliveros", zh: "寶琳·奧利維洛斯", years: "1932–2016",
     roleEn: "Composer & accordionist", roleZh: "作曲家、手風琴家",
     wikiEn: "Pauline_Oliveros", wikiZh: "", video: "4fR0ijP8QCM",
@@ -165,7 +165,7 @@ WIMT.PEOPLE = [
     exhibitZh: "蓄水池：一個手風琴和弦送進超長的殘響，聽到它完全消失為止。",
     portrait: "oliveros" },
 
-  { id: "radigue", hall: "pioneers", exhibit: "arp", podcastEp: 27,
+  { id: "radigue", hall: "pioneers", exhibit: "arp", podcastEp: 27, appleEn: "https://podcasts.apple.com/us/podcast/music-for-slow-listening-drone-pioneer-%C3%A9liane-radigue/id6810035668?i=1000792318207", appleZh: "https://podcasts.apple.com/us/podcast/%E6%85%A2%E6%85%A2%E8%81%BD%E7%9A%84%E9%9B%BB%E5%AD%90%E9%9F%B3%E6%A8%82-%E5%97%A1%E9%B3%B4%E5%A5%B3%E7%8E%8B%E4%BC%8A%E8%8E%89%E5%AE%89-%E5%93%88%E8%BF%AA%E6%A0%BC%C3%A9liane-radigue/id6810018279?i=1000792317990",
     name: "Éliane Radigue", zh: "伊莉安·哈迪格", years: "1932–2026",
     roleEn: "Composer", roleZh: "作曲家",
     wikiEn: "Éliane_Radigue", wikiZh: "", video: "xqTgu-sFcso",
@@ -180,7 +180,7 @@ WIMT.PEOPLE = [
     portrait: "radigue" },
 
   /* ───────── Hall III: Synthesizers, Code & the Ear ───────── */
-  { id: "carlos", hall: "future", exhibit: "moog", podcastEp: 31,
+  { id: "carlos", hall: "future", exhibit: "moog", podcastEp: 31, appleEn: "https://podcasts.apple.com/us/podcast/bach-on-a-synthesizer-wendy-carlos-and-switched-on-bach/id6810035668?i=1000792741160", appleZh: "https://podcasts.apple.com/us/podcast/%E7%94%A8%E5%90%88%E6%88%90%E5%99%A8%E6%BC%94%E5%A5%8F%E5%B7%B4%E5%93%88-%E9%9B%BB%E6%B0%A3%E5%8C%96%E7%9A%84%E5%B7%B4%E5%93%88-%E6%BA%AB%E8%92%82-%E5%8D%A1%E6%B4%9B%E6%96%AFwendy-carlos/id6810018279?i=1000792742882",
     name: "Wendy Carlos", zh: "溫蒂·卡洛斯", years: "1939–",
     roleEn: "Composer & electronic musician", roleZh: "作曲家、電子音樂家",
     wikiEn: "Wendy_Carlos", wikiZh: "温蒂·卡洛斯", video: "x5-Y6MkKVvY",
@@ -194,7 +194,7 @@ WIMT.PEOPLE = [
     exhibitZh: "Moog 模組合成器：用鋸齒波加上掃動的濾波器，彈巴哈 C 大調前奏曲開頭（公眾領域）。",
     portrait: "carlos" },
 
-  { id: "ciani", hall: "future", exhibit: "buchla", podcastEp: 15,
+  { id: "ciani", hall: "future", exhibit: "buchla", podcastEp: 15, appleEn: "https://podcasts.apple.com/us/podcast/who-designed-that-coca-cola-pop-synthesizer-pioneer/id6810035668?i=1000790427705", appleZh: "https://podcasts.apple.com/us/podcast/%E5%8F%AF%E5%8F%A3%E5%8F%AF%E6%A8%82%E9%82%A3%E8%81%B2-%E5%95%B5-%E6%98%AF%E5%A5%B9%E5%81%9A%E7%9A%84-%E8%A2%AB%E8%91%9B%E8%90%8A%E7%BE%8E%E6%8F%90%E5%90%8D%E4%BA%94%E6%AC%A1%E7%9A%84%E5%90%88%E6%88%90%E5%99%A8%E5%85%88%E9%A9%85%E8%98%87%E7%8F%8A%E5%A6%AE-%E5%A5%87%E4%BA%9E%E5%B0%BC/id6810018279?i=1000790429051",
     name: "Suzanne Ciani", zh: "蘇珊妮·奇亞尼", years: "1946–",
     roleEn: "Composer & sound designer", roleZh: "作曲家、聲音設計師",
     wikiEn: "Suzanne_Ciani", wikiZh: "", video: "A9_iCA9VHUs",
@@ -208,7 +208,7 @@ WIMT.PEOPLE = [
     exhibitZh: "Buchla 接線：一聲「啵」，然後是氣泡，用噪音和正弦波做成（向她的名作致敬，不是原始錄音）。",
     portrait: "ciani" },
 
-  { id: "spiegel", hall: "future", exhibit: "record", podcastEp: 18,
+  { id: "spiegel", hall: "future", exhibit: "record", podcastEp: 18, appleEn: "https://podcasts.apple.com/us/podcast/her-music-flew-into-space-computer-composer-laurie-spiegel/id6810035668?i=1000790873679", appleZh: "https://podcasts.apple.com/us/podcast/%E8%A2%AB%E9%80%81%E4%B8%8A%E5%A4%AA%E7%A9%BA%E7%9A%84%E9%9B%BB%E8%85%A6%E4%BD%9C%E6%9B%B2%E5%AE%B6%E8%98%BF%E8%8E%89-%E5%8F%B2%E5%8C%B9%E6%A0%BC-laurie-spiegel/id6810018279?i=1000790873764",
     name: "Laurie Spiegel", zh: "蘿莉·史匹格", years: "1945–",
     roleEn: "Composer & software engineer", roleZh: "作曲家、軟體工程師",
     wikiEn: "Laurie_Spiegel", wikiZh: "", video: "_2Aj_xUkh9Q",
@@ -222,7 +222,7 @@ WIMT.PEOPLE = [
     exhibitZh: "金唱片：Music Mouse 風格的即興，兩個聲部在同一個和聲裡一起移動。",
     portrait: "spiegel" },
 
-  { id: "amacher", hall: "future", exhibit: "speakers", podcastEp: 90,
+  { id: "amacher", hall: "future", exhibit: "speakers", podcastEp: 90, appleEn: "https://podcasts.apple.com/us/podcast/two-high-tones-one-extra-low-note-difference-tones/id6810035668?i=1000805373492", appleZh: "https://podcasts.apple.com/us/podcast/%E5%85%A9%E5%80%8B%E9%AB%98%E9%9F%B3-%E8%80%B3%E6%9C%B5%E5%8D%BB%E5%A4%9A%E8%81%BD%E5%88%B0%E4%B8%80%E5%80%8B%E4%BD%8E%E9%9F%B3-%E5%B7%AE%E9%9F%B3%E8%88%87%E5%A1%94%E6%9B%BF%E5%B0%BC%E7%9A%84%E7%AC%AC%E4%B8%89%E5%80%8B%E9%9F%B3/id6810018279?i=1000805374085",
     name: "Maryanne Amacher", zh: "瑪麗安·阿馬赫", years: "1938–2009",
     roleEn: "Composer & installation artist", roleZh: "作曲家、裝置藝術家",
     wikiEn: "Maryanne_Amacher", wikiZh: "", video: "np7dDXwr2ek",
@@ -234,7 +234,7 @@ WIMT.PEOPLE = [
     exhibitZh: "兩支喇叭：兩個高音，仔細聽你耳朵自己做出的低音（音量請適中）。",
     portrait: "amacher" },
 
-  { id: "herndon", hall: "future", exhibit: "voice", podcastEp: 62,
+  { id: "herndon", hall: "future", exhibit: "voice", podcastEp: 62, appleEn: "https://podcasts.apple.com/us/podcast/songs-the-singer-never-sang-ai-singing-synthesis-and/id6810035668?i=1000799936421", appleZh: "https://podcasts.apple.com/us/podcast/%E6%AD%8C%E6%89%8B%E6%B2%92%E5%94%B1%E9%81%8E%E7%9A%84%E6%AD%8C-%E6%80%8E%E9%BA%BC%E5%86%92%E5%87%BA%E4%BE%86%E7%9A%84-ai-%E6%AD%8C%E8%81%B2%E5%90%88%E6%88%90%E8%88%87-ai-%E7%BF%BB%E5%94%B1-diffsinger-rvc/id6810018279?i=1000799936214",
     name: "Holly Herndon", zh: "荷莉·赫恩登", years: "1980–",
     roleEn: "Artist & composer", roleZh: "藝術家、作曲家",
     wikiEn: "Holly_Herndon", wikiZh: "", video: "juYNCDz_Bm4",
@@ -464,3 +464,6 @@ WIMT.lifespan = function (p, L) {
   if (m) return L === "en" ? "b. " + m[1] : m[1] + " 年生";
   return y;
 };
+
+/* 小皮 Podcast 平台（中文節目在 Spotify；英文節目目前只確認 Apple） */
+WIMT.PODCAST = { spotifyZh: "https://open.spotify.com/show/3mfBp49D5SvoSiKWzfScwk", appleZhShow: "https://podcasts.apple.com/us/podcast/id6810018279", appleEnShow: "https://podcasts.apple.com/us/podcast/id6810035668" };
