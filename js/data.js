@@ -457,3 +457,10 @@ WIMT.VOICES = {
   keeper: { en: { voice: "en-GB-RyanNeural", rate: "-6%", pitch: "-10Hz" }, zh: { voice: "zh-TW-YunJheNeural", rate: "+0%", pitch: "-8Hz" } },
   pi:     { en: { voice: "en-US-AnaNeural", rate: "+12%", pitch: "+0Hz" },  zh: { voice: "zh-TW-HsiaoChenNeural", rate: "+20%", pitch: "+10Hz" } },
 };
+
+/* 生卒年顯示：在世寫 b. 1980／1980 年生，避免「1980–」被誤讀 */
+WIMT.lifespan = function (p, L) {
+  const y = p.years || ""; const m = y.match(/^(\d{4})–$/);
+  if (m) return L === "en" ? "b. " + m[1] : m[1] + " 年生";
+  return y;
+};

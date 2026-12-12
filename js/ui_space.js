@@ -64,7 +64,7 @@ var WIMT = window.WIMT = window.WIMT || {};
       <div class="hall" style="color:${hall.accent}">${esc(lang === "en" ? hall.en : hall.zh)}</div>
       <div class="pic${p.portrait ? "" : " wanted"}"><img src="${portraitSrc(p)}" alt="${esc(p.name)}">${p.portrait ? "" : `<span>${t("portraitWanted")}</span>`}</div>
       <h2>${esc(nm(p))}</h2>
-      <div class="sub">${lang === "zh" && p.zh !== p.name ? esc(p.name) + " · " : ""}${esc(p.years || "")}${p.years ? " · " : ""}${esc(lang === "en" ? p.roleEn : p.roleZh)}</div>
+      <div class="sub">${lang === "zh" && p.zh !== p.name ? esc(p.name) + " · " : ""}${esc(WIMT.lifespan(p, lang))}${p.years ? " · " : ""}${esc(lang === "en" ? p.roleEn : p.roleZh)}</div>
       <button class="listen" id="listenBtn">🎧 ${lang === "en" ? "Sebastian tells her story" : "聽館長說她的故事"}</button>
       <p>${esc(lang === "en" ? p.bioEn : p.bioZh)}</p>
       <ul class="events">${p.events.map(e => `<li><b>${e.y}</b> ${esc(lang === "en" ? e.en : e.zh)}</li>`).join("")}</ul>

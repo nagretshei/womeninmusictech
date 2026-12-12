@@ -111,7 +111,7 @@ WIMT.Space = (function () {
       const nameL = label((c, w, h, L) => {
         c.textAlign = "center"; c.shadowColor = "rgba(0,0,0,0.9)"; c.shadowBlur = 10;
         c.fillStyle = "#f5efe2"; c.font = `600 ${h * 0.42}px ${L === "en" ? SERIF : SANS}`; c.fillText(L === "en" ? p.name : p.zh, w / 2, h * 0.48);
-        c.fillStyle = hall.accent; c.font = `500 ${h * 0.24}px ${SANS}`; c.fillText((p.years || "") + (p.years ? " · " : "") + firstYear(p), w / 2, h * 0.85);
+        c.fillStyle = hall.accent; c.font = `500 ${h * 0.24}px ${SANS}`; c.fillText(WIMT.lifespan(p, L), w / 2, h * 0.85);
       }, 640, 128, 9);
       nameL.position.set(0, r + 1.6, 0); pivot.add(nameL); nameL.userData.person = p.id; clickables.push(nameL);
       // 肖像全像片
