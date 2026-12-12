@@ -465,5 +465,5 @@ WIMT.lifespan = function (p, L) {
   return y;
 };
 
-/* 小皮 Podcast 平台（中文節目在 Spotify；英文節目目前只確認 Apple） */
-WIMT.PODCAST = { spotifyZh: "https://open.spotify.com/show/3mfBp49D5SvoSiKWzfScwk", appleZhShow: "https://podcasts.apple.com/us/podcast/id6810018279", appleEnShow: "https://podcasts.apple.com/us/podcast/id6810035668" };
+/* 小皮 Podcast 平台（中英文節目都在 Apple 與 Spotify） */
+WIMT.PODCAST = { spotifyZh: "https://open.spotify.com/show/3mfBp49D5SvoSiKWzfScwk", spotifyEn: "https://open.spotify.com/show/1ifhA0gFU3WJE3Z3TqqDz4", ytPlaylist: "https://youtube.com/playlist?list=PLz83DhB5oxqLWaRzh-bXLkypWwSM5qt0S", appleZhShow: "https://podcasts.apple.com/us/podcast/id6810018279", appleEnShow: "https://podcasts.apple.com/us/podcast/id6810035668" };
