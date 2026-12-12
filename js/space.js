@@ -9,6 +9,7 @@ WIMT.Space = (function () {
   let yaw = 0, pitch = -0.42; const pos = new T.Vector3(0, 120, 245);
   const planets = [], ideaNodes = [], labels = [], clickables = [], unlit = [];
   let edgeLines, edgeData = [], spiralLine, yearLabels = [];
+  const joy = { f: 0, s: 0, u: 0 };           // 手機虛擬搖桿（-1..1）
   let layout = "spiral", layoutT = 1, selected = null, glide = null, keys = {}, drag = null, holdTarget = null;
   let cb = { onSelect() {}, onExhibit() {}, onCompanion() {}, onUnlit() {} };
   let keeper, pi, humBus;
@@ -263,7 +264,18 @@ WIMT.Space = (function () {
   }
   function bindInput() {
     const el = renderer.domElement;
+    const touches = new Map(); let pinchD = 0;
+    const pinchDist = () => { const p = [...touches.values()]; return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); };
+    el.addEventListener("pointerdown", e => { if (e.pointerType === "touch") { touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (touches.size === 2) { pinchD = pinchDist(); drag = null; } } }, true);
+    el.addEventListener("pointermove", e => {
+      if (e.pointerType !== "touch" || !touches.has(e.pointerId)) return;
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size === 2) { const d = pinchDist(); if (glide) { syncAngles(); glide = null; } const f = new T.Vector3(0, 0, -1).applyQuaternion(camera.quaternion); pos.addScaledVector(f, (d - pinchD) * 0.12); pinchD = d; e.stopImmediatePropagation(); }
+    }, true);
+    const tEnd = e => { touches.delete(e.pointerId); if (touches.size < 2) pinchD = 0; };
+    el.addEventListener("pointerup", tEnd, true); el.addEventListener("pointercancel", tEnd, true);
     el.addEventListener("pointerdown", e => {
+      if (touches.size >= 2) return;
       el.setPointerCapture(e.pointerId);
       drag = { x: e.clientX, y: e.clientY, t: performance.now(), yaw, pitch, moved: false };
       const h = pickAt(e.clientX, e.clientY);
@@ -326,7 +338,7 @@ WIMT.Space = (function () {
   const KEEPER_OFF = new T.Vector3(-2.15, -1.25, -4.6), PI_OFF = new T.Vector3(-3.25, -1.45, -5.2);
   function updateCompanions(dt, t) {
     [[keeper, KEEPER_OFF, 2.2], [pi, PI_OFF, 1.7]].forEach(([ch, off, rate]) => {
-      const aspect = camera.aspect, o = off.clone(); o.x *= Math.min(1.4, Math.max(0.55, aspect / 1.6));
+      const aspect = camera.aspect, o = off.clone(); o.x *= aspect < 1 ? 0.32 : Math.min(1.4, Math.max(0.55, aspect / 1.6)); if (aspect < 1) { o.y *= 1.25; o.z *= 1.9; o.x *= 1.9; }
       const target = o.applyQuaternion(camera.quaternion).add(pos);
       ch.group.position.lerp(target, Math.min(1, dt * rate));
       const toCam = new T.Vector3().subVectors(pos, ch.group.position); ch.group.rotation.y = Math.atan2(toCam.x, toCam.z) + 0.35;
@@ -349,6 +361,7 @@ WIMT.Space = (function () {
     if (keys["c"] || keys["f"]) { pos.y -= sp; moved = true; }
     if (keys["arrowleft"] || keys["q"]) { yaw += dt * 1.6; moved = true; }
     if (keys["arrowright"] || keys["e"]) { yaw -= dt * 1.6; moved = true; }
+    if (joy.f || joy.s || joy.u) { pos.addScaledVector(fw, joy.f * sp * 1.3); pos.addScaledVector(rt, joy.s * sp); pos.y += joy.u * sp; moved = true; }
     if (moved && glide) { syncAngles(); glide = null; }
     if (glide) {
       glide.t += dt; const k = Math.min(1, glide.t / glide.dur), e = k < 0.5 ? 4 * k ** 3 : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -399,5 +412,6 @@ WIMT.Space = (function () {
   function setPose(x, y, z, yw, pt) { pos.set(x, y, z); yaw = yw; pitch = pt; glide = null; }
   function select(id) { selected = id; }
   function debug() { return { pos: pos.toArray().map(v => +v.toFixed(1)), glide: glide && { t: +glide.t.toFixed(2), dur: glide.dur, to: glide.to.toArray().map(v => +v.toFixed(1)) }, kp: keeper.group.position.toArray().map(v => +v.toFixed(1)) }; }
-  return { debug, init, startAudio, setLang, setLayout, getLayout: () => layout, focusPerson, overview, playExhibit, stopAll, tourOrder, talk, duck, setPose, select, snapshotKeeper: () => WIMT.Characters.snapshot(WIMT.Characters.keeper, { y: 1.0 }) };
+  function setJoy(f, sd, u) { joy.f = f; joy.s = sd; joy.u = u; if ((f || sd || u) && glide) { syncAngles(); glide = null; } }
+  return { setJoy, debug, init, startAudio, setLang, setLayout, getLayout: () => layout, focusPerson, overview, playExhibit, stopAll, tourOrder, talk, duck, setPose, select, snapshotKeeper: () => WIMT.Characters.snapshot(WIMT.Characters.keeper, { y: 1.0 }) };
 })();

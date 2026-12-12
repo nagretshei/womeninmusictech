@@ -14,8 +14,8 @@ var WIMT = window.WIMT = window.WIMT || {};
   const portraitSrc = p => (window.PORTRAIT_DATA && window.PORTRAIT_DATA[p.portrait || "placeholder"]) || `assets/portraits/${p.portrait || "placeholder"}.jpg`;
   const wikiUrl = (p, L) => { if (L === "zh" && p.wikiZh) return "https://zh.wikipedia.org/wiki/" + encodeURIComponent(p.wikiZh); if (!p.wikiEn) return null; return p.wikiEn.startsWith("http") ? p.wikiEn : "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.wikiEn); };
   const UIX = {
-    en: { spiral: "Spiral of time", constellation: "Constellations", list: "Year list", voiceOn: "🔊 Voice", voiceOff: "🔇 Voice", next: "Next ›", done: "Thanks!", skip: "Skip", piName: "Little Pi", piTitle: "Guide robot", overview: "Back to overview", hold: "Press and hold the theremin, then move left/right (up/down for volume).", help: "Drag to look · W A S D to fly · Space / C up & down · Shift = faster · Click a planet", helpTouch: "Drag to look · Tap a planet to fly there", tourOf: "of" },
-    zh: { spiral: "時間螺旋", constellation: "星座", list: "年代列表", voiceOn: "🔊 語音", voiceOff: "🔇 語音", next: "下一句 ›", done: "謝謝！", skip: "略過", piName: "小皮", piTitle: "導覽機器人", overview: "回到全景", hold: "按住特雷門琴，左右移動改變音高（上下改變音量）。", help: "拖曳環顧 · W A S D 飛行 · 空白鍵／C 上下 · Shift 加速 · 點星球", helpTouch: "拖曳環顧 · 點星球就會飛過去", tourOf: "／" },
+    en: { spiral: "Spiral of time", constellation: "Constellations", list: "Year list", voiceOn: "🔊 Voice", voiceOff: "🔇 Voice", next: "Next ›", done: "Thanks!", skip: "Skip", piName: "Little Pi", piTitle: "Guide robot", overview: "Back to overview", hold: "Press and hold the theremin, then move left/right (up/down for volume).", help: "Drag to look · W A S D to fly · Space / C up & down · Shift = faster · Click a planet", helpTouch: "Drag to look · Joystick to fly · Pinch to zoom · Tap a planet", tourOf: "of" },
+    zh: { spiral: "時間螺旋", constellation: "星座", list: "年代列表", voiceOn: "🔊 語音", voiceOff: "🔇 語音", next: "下一句 ›", done: "謝謝！", skip: "略過", piName: "小皮", piTitle: "導覽機器人", overview: "回到全景", hold: "按住特雷門琴，左右移動改變音高（上下改變音量）。", help: "拖曳環顧 · W A S D 飛行 · 空白鍵／C 上下 · Shift 加速 · 點星球", helpTouch: "拖曳環顧 · 搖桿飛行 · 兩指縮放 · 點星球飛過去", tourOf: "／" },
   };
   const x = k => UIX[lang][k];
 
@@ -173,6 +173,21 @@ var WIMT = window.WIMT = window.WIMT || {};
   $("#langBtn").onclick = () => { lang = lang === "en" ? "zh" : "en"; localStorage.setItem("wimt-lang", lang); applyLang(); };
   $("#aboutBtn").onclick = () => $("#about").classList.add("show");
   $("#about").onclick = e => { if (e.target.id === "about" || e.target.classList.contains("x")) $("#about").classList.remove("show"); };
+
+  /* ---------- 手機觸控：搖桿＋上升下降 ---------- */
+  if (matchMedia("(pointer: coarse)").matches || "ontouchstart" in window) {
+    document.body.classList.add("touch");
+    const joyEl = $("#joy"), knob = $("#knob"); let jid = null, u = 0, jf = 0, js = 0;
+    const R = 46;
+    const setK = (dx, dy) => { const l = Math.hypot(dx, dy), k = l > R ? R / l : 1; dx *= k; dy *= k; knob.style.transform = `translate(${dx}px,${dy}px)`; jf = -dy / R; js = dx / R; S.setJoy(jf, js, u); };
+    joyEl.addEventListener("pointerdown", e => { jid = e.pointerId; joyEl.setPointerCapture(jid); const r = joyEl.getBoundingClientRect(); joyEl._c = [r.left + r.width / 2, r.top + r.height / 2]; setK(e.clientX - joyEl._c[0], e.clientY - joyEl._c[1]); e.preventDefault(); });
+    joyEl.addEventListener("pointermove", e => { if (e.pointerId === jid) setK(e.clientX - joyEl._c[0], e.clientY - joyEl._c[1]); });
+    const jEnd = e => { if (e.pointerId !== jid) return; jid = null; knob.style.transform = ""; jf = js = 0; S.setJoy(0, 0, u); };
+    joyEl.addEventListener("pointerup", jEnd); joyEl.addEventListener("pointercancel", jEnd);
+    [["#upBtn", 1], ["#downBtn", -1]].forEach(([sel, v]) => { const b = $(sel);
+      b.addEventListener("pointerdown", e => { u = v; S.setJoy(jf, js, u); b.setPointerCapture(e.pointerId); e.preventDefault(); });
+      const off = () => { u = 0; S.setJoy(jf, js, 0); }; b.addEventListener("pointerup", off); b.addEventListener("pointercancel", off); });
+  }
 
   /* ---------- 啟動 ---------- */
   let piIdx = 0;
