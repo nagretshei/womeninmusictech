@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Women in Music Tech — a sound observatory in space</title>
+<meta name="description" content="Fly through a galaxy of the women who shaped how we make and hear sound: humming planets, playable machines, a spiral of time and constellations of ideas.">
+<link rel="stylesheet" href="css/museum.css">
+<link rel="stylesheet" href="css/space.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Women in Music Tech</div>
+  <nav>
+    <button data-layout="spiral" class="on" data-x="spiral"></button>
+    <button data-layout="constellation" data-x="constellation"></button>
+    <button id="tourBtn" data-t="tour"></button>
+    <button id="listBtn" data-x="list"></button>
+    <button id="overviewBtn" data-x="overview"></button>
+    <button id="aboutBtn" data-t="about"></button>
+    <button id="voiceBtn"></button>
+    <button id="langBtn" class="lang">中文</button>
+  </nav>
+</header>
+
+<main id="stage"></main>
+<div id="help"></div>
+<div id="nowPlaying"></div>
+
+<div id="tourBar">
+  <button id="tourPrev" data-t="prev"></button>
+  <span id="tourName"></span>
+  <button id="tourNext" data-t="next"></button>
+  <button id="tourEnd" class="ghost" data-t="exitTour"></button>
+</div>
+
+<aside id="card"></aside>
+
+<div id="dialog">
+  <img id="dlgFace" alt="">
+  <div class="body">
+    <div class="who"><b id="dlgName"></b> <span id="dlgTitle"></span></div>
+    <p id="dlgText"></p>
+    <div class="btns"><button id="dlgNext"></button><button id="dlgClose" class="ghost">×</button></div>
+  </div>
+</div>
+
+<section id="timeline" class="overlay">
+  <p class="hint" data-t="timelineHint"></p>
+  <div id="tlInner"></div>
+</section>
+
+<div id="about"><div class="box"><button class="x">×</button><h2 data-t="aboutTitle"></h2><div id="aboutBody"></div></div></div>
+
+<div id="splash">
+  <div class="inner">
+    <div class="kicker">WOMEN IN MUSIC TECH</div>
+    <h1 data-t="lobbyTitle"></h1>
+    <p data-t="tagline"></p>
+    <button id="enterBtn" data-t="enter"></button>
+    <p class="small">🎧 <span data-t="sound"></span></p>
+  </div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script>
+  // 本機雙擊開啟（file://）時，WebGL 不能讀本地圖檔，改載入 base64 版肖像
+  if (location.protocol === "file:") document.write('<script src="js/portraits_data.js"><\/script>');
+</script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/space.js"></script>
+<script src="js/ui_space.js"></script>
+</body>
+</html>
