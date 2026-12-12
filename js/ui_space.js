@@ -39,6 +39,7 @@ var WIMT = window.WIMT = window.WIMT || {};
     $("#dlgText").textContent = line[lang];
     $("#dlgNext").textContent = queue.length ? x("next") : x("done");
     $("#dialog").classList.toggle("pi", isPi);
+    $("#dialog").classList.toggle("compact", innerWidth <= 760 && !!current && line.id.startsWith("bio_"));
     $("#dialog").classList.add("show");
     S.duck(true);
     const finish = () => { S.talk(line && line.who, false); if (queue.auto) advanceTimer = setTimeout(nextLine, tour ? 1600 : 900); };
@@ -66,7 +67,7 @@ var WIMT = window.WIMT = window.WIMT || {};
       <div class="pic${p.portrait ? "" : " wanted"}"><img src="${portraitSrc(p)}" alt="${esc(p.name)}">${p.portrait ? "" : `<span>${t("portraitWanted")}</span>`}</div>
       <h2>${esc(nm(p))}</h2>
       <div class="sub">${lang === "zh" && p.zh !== p.name ? esc(p.name) + " · " : ""}${esc(WIMT.lifespan(p, lang))}${p.years ? " · " : ""}${esc(lang === "en" ? p.roleEn : p.roleZh)}</div>
-      <button class="listen" id="listenBtn">🎧 ${lang === "en" ? "Sebastian tells her story" : "聽館長說她的故事"}</button>
+      <div class="quick"><button class="play" id="playTop">▶ ${t("play")}</button><button class="listen" id="listenBtn">🎧 ${lang === "en" ? "Sebastian tells her story" : "聽館長說她的故事"}</button><button class="expand" id="expandBtn">${lang === "en" ? "More ▴" : "展開 ▴"}</button></div>
       <p>${esc(lang === "en" ? p.bioEn : p.bioZh)}</p>
       <ul class="events">${p.events.map(e => `<li><b>${e.y}</b> ${esc(lang === "en" ? e.en : e.zh)}</li>`).join("")}</ul>
       <div class="exhibit"><div>${esc(lang === "en" ? p.exhibitEn : p.exhibitZh)}</div><button class="play" id="playBtn">▶ ${t("play")}</button></div>
@@ -78,10 +79,12 @@ var WIMT = window.WIMT = window.WIMT || {};
       </div>
       ${p.wikiNoteEn ? `<p class="note">${esc(lang === "en" ? p.wikiNoteEn : p.wikiNoteZh)}</p>` : ""}
       <p class="credit">${p.portrait && cr ? `${t("credit")} <a href="${cr.src}" target="_blank" rel="noopener">${esc(cr.artist)}</a>, ${esc(cr.license)}${cr.license.startsWith("CC BY") ? (lang === "en" ? " (this adaptation is shared under the same license)" : "（本改繪以相同授權分享）") : ""}.` : esc(t("portraitWantedText"))}</p>`;
-    $("#card").classList.add("open"); document.body.classList.add("cardopen"); if (!keep) $("#card").scrollTop = 0;
+    $("#card").classList.add("open"); if (!keep) $("#card").classList.remove("full"); document.body.classList.add("cardopen"); if (!keep) $("#card").scrollTop = 0;
     $("#card .x").onclick = closeCard;
     $("#playBtn").onclick = () => { S.focusPerson(id); S.playExhibit(id); };
     $("#listenBtn").onclick = () => say([bioLine(p)], null, false);
+    $("#playTop").onclick = () => { S.focusPerson(id); S.playExhibit(id); };
+    $("#expandBtn").onclick = () => { const c = $("#card"); c.classList.toggle("full"); $("#expandBtn").textContent = c.classList.contains("full") ? (lang === "en" ? "Less ▾" : "收合 ▾") : (lang === "en" ? "More ▴" : "展開 ▴"); c.scrollTop = 0; };
     const pod = $("#podAudio");
     if (pod) { pod.onplay = () => { S.stopAll(); audio.pause(); line && S.talk(line.who, false); S.duck(true, 0); }; pod.onpause = pod.onended = () => S.duck(false); }
   }
@@ -100,7 +103,8 @@ var WIMT = window.WIMT = window.WIMT || {};
   }
   function updateTourBar() {
     $("#tourBar").classList.toggle("show", !!tour); if (!tour) return;
-    $("#tourName").textContent = `${tour.i + 1} ${x("tourOf")} ${tour.order.length} · ${nm(P(tour.order[tour.i]))}`;
+    $("#tourName").textContent = innerWidth <= 760 ? `${tour.i + 1}/${tour.order.length}` : `${tour.i + 1} ${x("tourOf")} ${tour.order.length} · ${nm(P(tour.order[tour.i]))}`;
+    $("#tourEnd").textContent = innerWidth <= 760 ? "✕" : t("exitTour");
   }
   $("#tourBtn").onclick = () => { closeOverlay(); tour = { order: S.tourOrder(), i: 0, fresh: true }; if (S.getLayout() !== "spiral") setLayout("spiral", true); tourGo(0); };
   $("#tourPrev").onclick = () => { if (tour) { queue = []; onQueueDone = null; tourGo(tour.i - 1); } };

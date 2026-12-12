@@ -241,7 +241,7 @@ WIMT.Space = (function () {
   function focusPos(P) {
     const dir = new T.Vector3().subVectors(pos, P.root.position).setY(0);
     if (dir.lengthSq() < 1) dir.set(0, 0, 1); dir.normalize();
-    return P.root.position.clone().addScaledVector(dir, 17).add(new T.Vector3(0, 2.0, 0));
+    return P.root.position.clone().addScaledVector(dir, camera.aspect < 1 ? 27 : 17).add(new T.Vector3(0, camera.aspect < 1 ? 1.0 : 2.0, 0));
   }
   function flyTo(target, lookFn, dur) {
     const from = pos.clone(), d = from.distanceTo(target);
@@ -251,7 +251,7 @@ WIMT.Space = (function () {
     const P = planets.find(q => q.p.id === id); if (!P) return;
     selected = id;
     const fp = focusPos(P);
-    flyTo(fp, () => { const dir = new T.Vector3().subVectors(P.root.position, fp).setY(0).normalize(); const right = new T.Vector3(-dir.z, 0, dir.x); return P.root.position.clone().addScaledVector(right, 4.2).add(new T.Vector3(0, -0.6, 0)); });
+    flyTo(fp, () => { const dir = new T.Vector3().subVectors(P.root.position, fp).setY(0).normalize(); const right = new T.Vector3(-dir.z, 0, dir.x); return camera.aspect < 1 ? P.root.position.clone().addScaledVector(right, 2.6).add(new T.Vector3(0, -5.2, 0)) : P.root.position.clone().addScaledVector(right, 4.2).add(new T.Vector3(0, -0.6, 0)); });
   }
   function overview() { selected = null; flyTo(new T.Vector3(0, layout === "spiral" ? 120 : 75, layout === "spiral" ? 245 : 150), () => new T.Vector3(0, 0, 0)); }
 
