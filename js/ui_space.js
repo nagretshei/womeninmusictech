@@ -57,6 +57,7 @@ var WIMT = window.WIMT = window.WIMT || {};
   /* ---------- 人物卡 ---------- */
   function openCard(id, keep) {
     const p = P(id); if (!p) return; current = id;
+    const oldPod = $("#podAudio"); if (oldPod && !keep) oldPod.pause();
     const hall = WIMT.HALLS.find(h => h.id === p.hall), cr = WIMT.CREDITS[p.portrait];
     const wk = wikiUrl(p, lang), wkEn = wikiUrl(p, "en");
     $("#card").innerHTML = `
@@ -70,7 +71,8 @@ var WIMT = window.WIMT = window.WIMT || {};
       <ul class="events">${p.events.map(e => `<li><b>${e.y}</b> ${esc(lang === "en" ? e.en : e.zh)}</li>`).join("")}</ul>
       <div class="exhibit"><div>${esc(lang === "en" ? p.exhibitEn : p.exhibitZh)}</div><button class="play" id="playBtn">▶ ${t("play")}</button></div>
       <div class="links">
-        ${p.video ? `<a class="yt" href="https://www.youtube.com/watch?v=${p.video}" target="_blank" rel="noopener">▶ ${t("watch")}</a>` : `<span class="muted">${t("noVideo")}</span>`}
+        ${lang === "en" && p.podcastEp ? `<div class="pod"><div class="podt">🎧 Little Pi's podcast episode about her</div><audio id="podAudio" controls preload="none" src="https://zoelin.me/podcast/audio/en/ep${p.podcastEp}.mp3"></audio><a href="https://zoelin.me/podcast.html" target="_blank" rel="noopener">All episodes</a>${p.video ? ` · <a href="https://www.youtube.com/watch?v=${p.video}" target="_blank" rel="noopener">Video (in Mandarin)</a>` : ""}</div>` :
+          p.video ? `<a class="yt" href="https://www.youtube.com/watch?v=${p.video}" target="_blank" rel="noopener">▶ ${t("watch")}</a>` : `<span class="muted">${t("noVideo")}</span>`}
         ${wk ? `<a href="${wk}" target="_blank" rel="noopener">${t("wiki")}${lang === "zh" && !p.wikiZh ? "（英文）" : ""}</a>` : ""}
         ${lang === "zh" && p.wikiZh && wkEn ? `<a href="${wkEn}" target="_blank" rel="noopener">Wikipedia (EN)</a>` : ""}
       </div>
@@ -80,8 +82,10 @@ var WIMT = window.WIMT = window.WIMT || {};
     $("#card .x").onclick = closeCard;
     $("#playBtn").onclick = () => { S.focusPerson(id); S.playExhibit(id); };
     $("#listenBtn").onclick = () => say([bioLine(p)], null, false);
+    const pod = $("#podAudio");
+    if (pod) { pod.onplay = () => { S.stopAll(); audio.pause(); line && S.talk(line.who, false); S.duck(true, 0); }; pod.onpause = pod.onended = () => S.duck(false); }
   }
-  function closeCard() { $("#card").classList.remove("open"); document.body.classList.remove("cardopen"); current = null; }
+  function closeCard() { const pod = $("#podAudio"); if (pod) pod.pause(); $("#card").classList.remove("open"); document.body.classList.remove("cardopen"); current = null; }
 
   /* ---------- 導覽 ---------- */
   function tourGo(i) {

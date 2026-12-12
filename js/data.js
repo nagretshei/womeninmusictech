@@ -101,7 +101,7 @@ WIMT.PEOPLE = [
     portrait: null },
 
   /* ───────── Hall II: The Electric Pioneers ───────── */
-  { id: "rockmore", hall: "pioneers", exhibit: "theremin",
+  { id: "rockmore", hall: "pioneers", exhibit: "theremin", podcastEp: 22,
     name: "Clara Rockmore", zh: "克拉拉·羅克摩爾", years: "1911–1998",
     roleEn: "Theremin virtuoso", roleZh: "特雷門琴演奏家",
     wikiEn: "Clara_Rockmore", wikiZh: "克莱拉·洛克摩尔", video: "llMWP6zcBl0",
@@ -113,7 +113,7 @@ WIMT.PEOPLE = [
     exhibitZh: "特雷門琴：按住它，左右移動就能「隔空」演奏。",
     portrait: "rockmore" },
 
-  { id: "barron", hall: "pioneers", exhibit: "circuit",
+  { id: "barron", hall: "pioneers", exhibit: "circuit", podcastEp: 24,
     name: "Bebe Barron", zh: "貝比·巴倫", years: "1925–2008",
     roleEn: "Composer & electronic music pioneer", roleZh: "作曲家、電子音樂先驅",
     wikiEn: "Bebe_Barron", wikiZh: "", video: "Qb26jk5i4Zs",
@@ -126,7 +126,7 @@ WIMT.PEOPLE = [
     exhibitZh: "活的電路：一個混沌振盪器，每次發出的聲音都不一樣。",
     portrait: null },
 
-  { id: "oram", hall: "pioneers", exhibit: "oramics",
+  { id: "oram", hall: "pioneers", exhibit: "oramics", podcastEp: 8,
     name: "Daphne Oram", zh: "戴芬·奧蘭姆", years: "1925–2003",
     roleEn: "Composer & inventor", roleZh: "作曲家、發明家",
     wikiEn: "Daphne_Oram", wikiZh: "", video: "lDhnLAkBEok",
@@ -139,7 +139,7 @@ WIMT.PEOPLE = [
     exhibitZh: "Oramics 機器：膠捲上手繪的曲線變成音高與音量。",
     portrait: "oram", portraitNoteEn: "Silhouette by a Wikimedia Commons contributor", portraitNoteZh: "剪影由維基共享資源的貢獻者繪製" },
 
-  { id: "derbyshire", hall: "pioneers", exhibit: "tape",
+  { id: "derbyshire", hall: "pioneers", exhibit: "tape", podcastEp: 7,
     name: "Delia Derbyshire", zh: "黛莉亞·德比夏", years: "1937–2001",
     roleEn: "Composer & electronic musician", roleZh: "作曲家、電子音樂家",
     wikiEn: "Delia_Derbyshire", wikiZh: "", video: "_EBBre6AFj0",
@@ -152,7 +152,7 @@ WIMT.PEOPLE = [
     exhibitZh: "磁帶機：一個撥弦音，用不同的帶速播放，就變成一整段低音線。",
     portrait: null },
 
-  { id: "oliveros", hall: "pioneers", exhibit: "cistern",
+  { id: "oliveros", hall: "pioneers", exhibit: "cistern", podcastEp: 6,
     name: "Pauline Oliveros", zh: "寶琳·奧利維洛斯", years: "1932–2016",
     roleEn: "Composer & accordionist", roleZh: "作曲家、手風琴家",
     wikiEn: "Pauline_Oliveros", wikiZh: "", video: "4fR0ijP8QCM",
@@ -165,7 +165,7 @@ WIMT.PEOPLE = [
     exhibitZh: "蓄水池：一個手風琴和弦送進超長的殘響，聽到它完全消失為止。",
     portrait: "oliveros" },
 
-  { id: "radigue", hall: "pioneers", exhibit: "arp",
+  { id: "radigue", hall: "pioneers", exhibit: "arp", podcastEp: 27,
     name: "Éliane Radigue", zh: "伊莉安·哈迪格", years: "1932–2026",
     roleEn: "Composer", roleZh: "作曲家",
     wikiEn: "Éliane_Radigue", wikiZh: "", video: "xqTgu-sFcso",
@@ -180,7 +180,7 @@ WIMT.PEOPLE = [
     portrait: "radigue" },
 
   /* ───────── Hall III: Synthesizers, Code & the Ear ───────── */
-  { id: "carlos", hall: "future", exhibit: "moog",
+  { id: "carlos", hall: "future", exhibit: "moog", podcastEp: 31,
     name: "Wendy Carlos", zh: "溫蒂·卡洛斯", years: "1939–",
     roleEn: "Composer & electronic musician", roleZh: "作曲家、電子音樂家",
     wikiEn: "Wendy_Carlos", wikiZh: "温蒂·卡洛斯", video: "x5-Y6MkKVvY",
@@ -194,7 +194,7 @@ WIMT.PEOPLE = [
     exhibitZh: "Moog 模組合成器：用鋸齒波加上掃動的濾波器，彈巴哈 C 大調前奏曲開頭（公眾領域）。",
     portrait: "carlos" },
 
-  { id: "ciani", hall: "future", exhibit: "buchla",
+  { id: "ciani", hall: "future", exhibit: "buchla", podcastEp: 15,
     name: "Suzanne Ciani", zh: "蘇珊妮·奇亞尼", years: "1946–",
     roleEn: "Composer & sound designer", roleZh: "作曲家、聲音設計師",
     wikiEn: "Suzanne_Ciani", wikiZh: "", video: "A9_iCA9VHUs",
@@ -208,7 +208,7 @@ WIMT.PEOPLE = [
     exhibitZh: "Buchla 接線：一聲「啵」，然後是氣泡，用噪音和正弦波做成（向她的名作致敬，不是原始錄音）。",
     portrait: "ciani" },
 
-  { id: "spiegel", hall: "future", exhibit: "record",
+  { id: "spiegel", hall: "future", exhibit: "record", podcastEp: 18,
     name: "Laurie Spiegel", zh: "蘿莉·史匹格", years: "1945–",
     roleEn: "Composer & software engineer", roleZh: "作曲家、軟體工程師",
     wikiEn: "Laurie_Spiegel", wikiZh: "", video: "_2Aj_xUkh9Q",
@@ -222,7 +222,7 @@ WIMT.PEOPLE = [
     exhibitZh: "金唱片：Music Mouse 風格的即興，兩個聲部在同一個和聲裡一起移動。",
     portrait: "spiegel" },
 
-  { id: "amacher", hall: "future", exhibit: "speakers",
+  { id: "amacher", hall: "future", exhibit: "speakers", podcastEp: 90,
     name: "Maryanne Amacher", zh: "瑪麗安·阿馬赫", years: "1938–2009",
     roleEn: "Composer & installation artist", roleZh: "作曲家、裝置藝術家",
     wikiEn: "Maryanne_Amacher", wikiZh: "", video: "np7dDXwr2ek",
@@ -234,7 +234,7 @@ WIMT.PEOPLE = [
     exhibitZh: "兩支喇叭：兩個高音，仔細聽你耳朵自己做出的低音（音量請適中）。",
     portrait: "amacher" },
 
-  { id: "herndon", hall: "future", exhibit: "voice",
+  { id: "herndon", hall: "future", exhibit: "voice", podcastEp: 62,
     name: "Holly Herndon", zh: "荷莉·赫恩登", years: "1980–",
     roleEn: "Artist & composer", roleZh: "藝術家、作曲家",
     wikiEn: "Holly_Herndon", wikiZh: "", video: "juYNCDz_Bm4",
